@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <title>3DPro Printer - About Us</title>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <ul class="nav-dark">
+      <li><img src="images/logo.png" alt="logo" width="64" height="64"></li>
+    </ul>
+    <div class="brand-menu">
+    <ul class="brand">
+      <li><a><i>3DPro</i></a></li>
+    </ul>
+    
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="About-Us.html">About Us</a></li>
+      <li><a href="Contact-Us.html">Contact Us</a></li>
+      <li class="mode-option">
+      <button class="switch-btn" id="modeSwitch">Dark Mode</button>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="content">
+    <h1>About <i>3D Pro</i></h1>  
+    <p>From Education to Everyday Inspiration — Making 3D Printing Accessible for All</p>
+  </section>
+
+  <!-- ABOUT CONTENT -->
+  <section class="content1">
+    <div class="card">
+      <h2>About 3DPro</h2>
+      <p>
+        At <b><i>3DPro</i></b>, we believe that creativity has no limits — it just needs the right tools.
+        We’re passionate about <b>making 3D printing smarter and more connected</b> through <b>IoT innovation</b>,
+        helping creators everywhere bring their ideas to life with ease and precision.
+      </p>
+      <p>
+        Whether you’re a <b>student</b> exploring new learning possibilities, a <b>hobbyist</b> designing from home,
+        or a <b>professional</b> innovating in everyday living, our IoT-enabled 3D printers put control in your hands — anywhere, anytime.
+      </p>
+      <p>
+        <b>Founded in 2024</b>, 3DPro was built on a vision to <b>empower imagination through intelligent technology</b>.
+        We deliver high-quality 3D printers, filaments, and accessories that combine <b>connectivity, reliability, and performance</b>.
+      </p>
+
+      <div class="card2-container">
+      <div class="card2">
+        <h2>Our Mission</h2>
+        <p>
+          At <b><i>3DPro</i></b>, our mission is to <b>bridge education, innovation, and smart technology</b> — empowering schools, makers, and individuals to turn ideas into reality.
+        </p>
+        <p>
+          Through <b>IoT-enabled 3D printing</b>, expert guidance, and dependable products, we help creators connect, control, and craft with confidence.
+        </p>
+      </div>
+      <div class="card2">
+        <h2>Our Vision</h2>
+        <p>
+          To <b>inspire creativity, learning, and innovation</b> through <b>connected 3D printing solutions</b>.
+        </p>
+        <p>
+          We envision a world where <b>everyone can design, build, and shape their future</b> — anytime, anywhere — powered by IoT technology.
+        </p>
+      </div>
+    </div>
+    </div>
+
+    
+  </section>
+
+  <!-- TEAM SECTIONS -->
+  <section class="team">
+    <div class="ceo">
+      <img src="images/me.jpg" alt="CEO">
+      <div class="content2">
+        <h3>Lau Ka Wai</h3>
+        <p>Chief Executive Officer (CEO)</p>
+        <p>
+          Lau Ka Wai keeps 3DPro’s creative engine running strong, overseeing strategy and innovation to ensure sustainable growth.
+        </p>
+      </div>
+    </div>
+
+    <div class="cfo">
+      <img src="images/xinyu.jpg" alt="CFO">
+      <div class="content2">
+        <h3>Sylvia Wang</h3>
+        <p>Chief Financial Officer (CFO)</p>
+        <p>
+          Sylvia Wang manages finances, resource planning, and growth strategies, helping 3DPro achieve its ambitious goals.
+        </p>
+      </div>
+    </div>
+
+    <div class="coo">
+      <img src="images/jiawei.jpg" alt="COO">
+      <div class="content2">
+        <h3>Kevin Ren</h3>
+        <p>Chief Operations Officer (COO)</p>
+        <p>
+          Kevin Ren oversees operations, logistics, and customer experience, ensuring all processes meet 3DPro’s high standards.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 <i>3DPro</i>. All Rights Reserved.
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    const btn = document.getElementById('modeSwitch');
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+      if (btn) btn.textContent = 'Light Mode';
+    } else {
+      if (btn) btn.textContent = 'Dark Mode';
+    }
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isDark);
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      });
+    }
+
+    const aboutTab = document.getElementById('aboutTab');
+    const contactTab = document.getElementById('contactTab');
+
+    aboutTab.addEventListener('click', () => {
+      aboutTab.classList.add('active');
+      contactTab.classList.remove('active');
+      window.location.href = 'About-Us.html';
+    });
+
+    contactTab.addEventListener('click', () => {
+      contactTab.classList.add('active');
+      aboutTab.classList.remove('active');
+      window.location.href = 'Contact-Us.html';
+    });
+
+    const currentPage = window.location.pathname.split("/").pop();
+    document.querySelectorAll(".menu a").forEach(link => {
+      if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active");
+      }
+    });
+    
+  </script>
+
+</body>
+</html>

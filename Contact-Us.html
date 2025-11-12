@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>3DPro Printer</title>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <ul class="nav-dark">
+      <li><img src="images/logo.png" alt="logo" width="64" height="64"></li>
+    </ul>
+    <div class="brand-menu">
+    <ul class="brand">
+      <li><a><i>3DPro</i></a></li>
+    </ul>
+    
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="About-Us.html">About Us</a></li>
+      <li><a href="Contact-Us.html">Contact Us</a></li>
+      <li class="mode-option">
+      <button class="switch-btn" id="modeSwitch">Dark Mode</button>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="wrapper">
+
+    <section class="content">
+      <h1>Contact Us</h1>
+      <p>Need support or want to share feedback? Just click on our email to send us a message anytime!</p>
+    </section>
+
+      <div class="map-contact-container">
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h2>Contact Information</h2>
+          <p><b>Address:</b> J8GG+G4W Chongqing College of Electronic Engineering (West Gate),</p>
+          <p>Shapingba District, Chongqing, China, 401333</p>
+          <p><b>Phone:</b> +65 8402 0159</p>
+          <p><b>Email:</b>
+            <a href="#" id="emailLink">lauk447@gmail.com</a>
+          </p>
+        </div>
+        
+        <div class="feedback-list">
+          <h2>User Rating</h2>
+                    
+          <div class="feedback-item">
+            <div class="feedback-header">
+              <div>
+                <span class="feedback-user">Mr Chan</span>
+                <span class="feedback-location">Singapore</span>
+              </div>
+              <span class="feedback-date">2023-10-15</span>
+            </div>
+            <div class="feedback-content">
+              <p>The Ender 3 V3 SE prints with amazing precision. The layers are smooth and consistent, and it’s very stable even on long prints. Perfect for hobbyists and small projects. </p>
+            </div>
+            <div class="feedback-rating">★★★★★</div>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-header">
+          <div>
+            <span class="feedback-user">Ahmad</span>
+            <span class="feedback-location">Malaysia</span>
+          </div>
+          <span class="feedback-date">2023-10-08</span>
+          </div>
+          <div class="feedback-content">
+            <p>I love the Ender 3 V3 Plus. The larger build volume allows me to print bigger models, and setup was very easy. Perfect for hobbyists</p>
+          </div>
+          <div class="feedback-rating">★★★★☆</div>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-header">
+          <div>
+            <span class="feedback-user">Nguyen Thi Lan</span>
+            <span class="feedback-location">Vietnam</span>
+          </div>
+          <span class="feedback-date">2023-10-08</span>
+          </div>
+          <div class="feedback-content">
+            <p>Ender 5 Max is amazing for professional projects. Large prints, high accuracy, and quiet operation. My prototyping workflow has improved a lot.</p>
+          </div>
+          <div class="feedback-rating">★★★★☆</div>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-header">
+          <div>
+            <span class="feedback-user">Li Jun</span>
+            <span class="feedback-location">China</span>
+          </div>
+          <span class="feedback-date">2023-10-08</span>
+          </div>
+          <div class="feedback-content">
+            <p>The Ender 3 V3 SE exceeded expectations. Fast printing, easy calibration, and very stable. Great value for money.</p>
+          </div>
+          <div class="feedback-rating">★★★★☆</div>
+        </div>
+
+        <div class="feedback-item">
+          <div class="feedback-header">
+          <div>
+            <span class="feedback-user">Emily</span>
+            <span class="feedback-location">London</span>
+          </div>
+          <span class="feedback-date">2023-10-08</span>
+          </div>
+          <div class="feedback-content">
+            <p>Upgraded to Ender 5 Max, and it’s excellent for large-scale prints. Minimal warping, precise, and the touchscreen is intuitive. Highly recommended.</p>
+          </div>
+          <div class="feedback-rating">★★★★☆</div>
+        </div>
+      </div>
+
+        <h1 style="text-align: center;">Our location</h1>
+
+        <!-- Google Map -->
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3468.2195856206195!2d106.32274207537412!3d29.626364975136802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x36ecc596674348ff%3A0x3ea61f0cb2079a55!2sChongqing%20College%20of%20Electronic%20Engineering%20%EF%BC%88West%20Gate%EF%BC%89!5e0!3m2!1sen!2ssg!4v1762394728481!5m2!1sen!2ssg" width="800" height="410" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box">
+      <h3>Send a Message</h3>
+      <form id="popupForm" action="https://formspree.io/f/xnnoezaa" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required> 
+        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required pattern="[0-9]+" oninput="this.value = this.value.replace(/[^0-9]/g, '');"> 
+        
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Type your message here..." required></textarea>
+        <div class="form-group">
+        <label>Rate</label>
+          <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5">
+            <label for="star5">★</label>
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4">★</label>
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3">★</label>
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2">★</label>
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1">★</label>
+          </div>
+        </div>
+        <br>
+        <button type="submit" class="submit">Send</button>
+        <button type="button" class="cancel" id="closePopup">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 <i>3DPro</i>. All Rights Reserved.
+  </footer>
+
+  <script>
+    const btn = document.getElementById('modeSwitch');
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+      btn.textContent = 'Light Mode';
+    }
+
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    });
+
+    function submitForm(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      alert(`Thank you, ${name}! Your message has been submitted.`);
+      document.getElementById("combinedForm").reset();
+    }
+    
+    const popup = document.getElementById('popupOverlay');
+    const closePopup = document.getElementById('closePopup');
+    const emailLink = document.getElementById('emailLink');
+
+    emailLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      popup.classList.add('show');
+    });
+
+    closePopup.addEventListener('click', () => {
+      popup.classList.remove('show');
+    });
+
+    // Optional: Thank-you alert on submit
+    document.getElementById('popupForm').addEventListener('submit', (e) => {
+      alert('Thank you! Your message has been sent.');
+
+      setTimeout(() => {
+        alert.remove('show');
+      }, 500);
+    });
+
+    /* Star rating  */
+    document.querySelectorAll('.star-rating label').forEach(label => {
+      label.addEventListener('mouseover', function() {
+        const stars = this.parentElement.querySelectorAll('label');
+        const index = Array.from(stars).indexOf(this);
+                
+            stars.forEach((star, i) => {
+              if (i <= index) {
+                    star.style.color = '#ffcc00';
+              } else {
+                  star.style.color = '#d2d2d7';
+                }
+              });
+            });
+            
+      label.addEventListener('mouseout', function() {
+      const stars = this.parentElement.querySelectorAll('label');
+      const checked = this.parentElement.querySelector('input:checked');
+               
+      if (checked) {
+        const index = Array.from(stars).indexOf(checked.nextElementSibling);
+        stars.forEach((star, i) => {
+          if (i <= index) {
+            star.style.color = '#ffcc00';
+          } else {
+            star.style.color = '#d2d2d7';
+          }
+      });
+      } else {
+        stars.forEach(star => {
+        star.style.color = '#d2d2d7';
+      });
+      }
+      });
+      });
+
+      const currentPage = window.location.pathname.split("/").pop();
+      document.querySelectorAll(".menu a").forEach(link => {
+        if (link.getAttribute("href") === currentPage) {
+          link.classList.add("active");
+        }
+      });
+
+  </script>
+
+</body>
+</html>

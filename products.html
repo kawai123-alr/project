@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <title>3dPro Printer</title>
+  <style>
+    
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+  <!-- Left: Logo -->
+  <ul class="nav-dark">
+    <li><img src="images/logo.png" alt="logo"></li>
+  </ul>
+
+  <!-- Center: Brand + Menu -->
+  <div class="brand-menu">
+    <ul class="brand">
+      <li><a><i>3DPro</i></a></li>
+    </ul>
+
+    <ul class="menu">
+      <li><a href="index.html"> Home </a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="About-Us.html">About Us</a></li>
+      <li><a href="Contact-Us.html">Contact Us</a></li>
+      <li><button id="modeSwitch">Dark Mode</button></li>
+    </ul>
+  </div>
+
+  <button class="switch-btn cart" onclick="toggleCart()"> 🛒 Cart (<span id="cart-count">0</span>)</button>
+</nav>
+
+
+
+  <section class="content0">
+    <h1><i>3DPro</i> Series</h1>
+    <p>Discover the latest 3D printers in the 3DPro series with advanced IoT features, Wi-Fi connectivity, and high-precision printing capabilities.</p>
+  </section>
+
+  <section class="iot-info">
+    <p><b>Ender 3 V3 SE:</b> Lacks built-in WiFi; requires external hardware for IoT.</p>
+    <p><b>Ender 3 V3 KE:</b> Includes WiFi/cloud features; remote printing via Creality Cloud.</p>
+    <p><b>Ender 3 V3 Plus:</b> Supports WiFi and Creality ecosystem, but IoT sometimes fails.</p>
+    <p><b>Ender 5 Max:</b> Built-in WiFi; ideal for print farms and remote management.</p>
+  </section>
+  
+  <section class="features">
+
+    <div class="feature-card">
+    <img src="images/Ender-3-V3-SE.png" alt="Ender 3 V3 SE">
+    <h2>Ender 3 V3 SE</h2>
+    <h3>Price: $215</h3>
+    <p><button class="product-btn infro-btn">More Info</button><button class="buy-btn">Buy Now</button></p>
+    <p><button class="add-cart-btn" onclick="addToCart(1, 'Ender 3 V3 SE', 215, 'images/Ender-3-V3-SE.png')">Add to Cart</button></p>
+    
+    <div class="infro-box">
+      <p><b>Build Volume:</b> 220×220×250mm</p>
+      <p><b>Speed:</b> 180mm/s</p>
+      <p><b>Features:</b> 3.2" Color Knob Screen, silent board, Sprite extruder.</p>
+    </div>
+  </div>
+
+  <div class="feature-card">
+    <img src="images/Ender-3-V3-KE.png" alt="Ender 3 V3 KE">
+    <h2>Ender 3 V3 KE</h2>
+    <h3>Price: $284</h3>
+    <p><button class="product-btn infro-btn">More Info</button><button class="buy-btn">Buy Now</button></p>
+    <p><button class="add-cart-btn" onclick="addToCart(2, 'Ender 3 V3 KE', 284, 'images/Ender-3-V3-KE.png')">Add to Cart</button></p>
+    <div class="infro-box">
+      <p><b>Build Volume:</b> 220×220×240 mm</p>
+      <p><b>Speed:</b> </p>
+      <p><b>Features:</b> 4.3" Color Touchscreen, Wi-Fi, fast heating bed, Al Camera for Monitoring (Timelapse supported).</p>
+    </div>
+  </div>
+
+  <div class="feature-card">
+      <img src="images/Ender-3-V3-Plus.png" alt="Ender 3 V3 Plus">
+      <h2>Ender 3 V3 Plus</h2>
+      <h3>Price: $339</h3>
+      <p><button class="product-btn infro-btn">More Info</button><button class="buy-btn">Buy Now</button></p>
+      <p><button class="add-cart-btn" onclick="addToCart(3, 'Ender 3 V3 Plus', 339, 'images/Ender-3-V3-Plus.png')">Add to Cart</button></p>
+      <div class="infro-box">
+      <p><b>Build Volume:</b> 300×300×330mm</p>
+      <p><b>Speed:</b> ≤600mm/s</p>
+      <p><b>Features:</b> HD color Touchscreen, Wi-Fi, fast heating bed, Filament Run-out Sensor.</p>
+      </div>
+  </div>
+
+  <div class="feature-card">
+      <img src="images/Ender-5-Max.png" alt="Ender 5 Max">
+      <h2>Ender 5 Max</h2>
+      <h3>Price: $749</h3>
+      <p><button class="product-btn infro-btn">More Info</button><button class="buy-btn">Buy Now</button></p>
+      <p><button class="add-cart-btn" onclick="addToCart(4, 'Ender 5 Max', 749, 'images/Ender-5-Max.png')">Add to Cart</button></p>
+      <div class="infro-box">
+      <p><b>Build Volume:</b> 400×400×400 mm</p>
+      <p><b>Speed:</b> ≤ 700 mm/s</p>
+      <p><b>Features:</b> 4.3" color Touchscreen, Wi-Fi, fast heating bed, Filament Runout Sensor.</p>
+      </div>
+  </div>
+  </section>
+  </table>
+
+  <!-- CART POPUP -->
+<div class="cart-popup" id="cart-popup">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart-btn" onclick="toggleCart()">✖</button>
+  </div>
+  <div id="cart-items">Cart is empty</div>
+  <div class="cart-footer">
+    <p id="total">Total: $0.00</p>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button id="buyNowBtn" class="buy-btn" disabled>Buy Now</button>
+  </div>
+</div>
+
+  <div class="popup" id="thankPopup">
+    <h3>Thank You!</h3>
+    <p>Thanks for buying our product!</p>
+    <button id="closePopup">Close</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 <i>3DPro</i>. All Rights Reserved.
+  </footer>
+
+  <script>
+  // Toggle Dark Mode
+  const btn = document.getElementById('modeSwitch');
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+    btn.textContent = 'Light Mode';
+  } else {
+      if (btn) btn.textContent = 'Dark Mode';
+    }
+
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('darkMode', isDark);
+    btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  });
+
+  // Toggle "More Info" for ALL products
+  const infoButtons = document.querySelectorAll('.infro-btn');
+  let infoVisible = false;
+
+  infoButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      infoVisible = !infoVisible;
+      document.body.classList.toggle('show-all', infoVisible);
+
+      // Change text on all buttons
+      infoButtons.forEach((btn) => {
+        btn.textContent = infoVisible ? 'Less Info' : 'More Info';
+      });
+    });
+  });
+
+  const popup =  document.getElementById('thankPopup');
+  const closepopup =  document.getElementById('closePopup');
+  const buybutton = document.querySelectorAll('.buy-btn');
+
+  buybutton.forEach(button => {
+    button.addEventListener('click', ()=>{
+      popup.classList.add('show');
+
+      setTimeout(() => {
+        popup.classList.remove('show');
+      }, 5000);
+    });
+  });
+
+  closepopup.addEventListener('click', ()=>{
+    popup.classList.remove('show');
+  });
+
+  let cart = [];
+
+// === Load Cart ===
+function loadCart() {
+  const storedCart = localStorage.getItem('cart');
+  if (storedCart) cart = JSON.parse(storedCart);
+  updateCartCount();
+  renderCart();
+}
+
+// === Save Cart ===
+function saveCart() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// === Update Navbar Count ===
+function updateCartCount() {
+  const cartCount = document.getElementById('cart-count');
+  if (cartCount) {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartCount.textContent = totalQty;
+  }
+}
+
+// === Add to Cart (used on product buttons) ===
+function addToCart(id, name, price, image) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ id, name, price, image, qty: 1 });
+
+  saveCart();
+  updateCartCount();
+  renderCart();
+}
+
+// === Product Page "Buy Now" button (does NOT clear the cart) ===
+function buyNowProduct(id, name, price, image) {
+  addToCart(id, name, price, image);
+}
+
+// === Increase / Decrease Quantity ===
+function increaseQty(id) {
+  const item = cart.find(i => i.id === id);
+  if (item) item.qty += 1;
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+function decreaseQty(id) {
+  const item = cart.find(i => i.id === id);
+  if (item) {
+    item.qty -= 1;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  }
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+// === Clear Entire Cart ===
+function clearCart() {
+  cart = [];
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+// === Toggle Cart Popup ===
+function toggleCart() {
+  const cartPopup = document.getElementById('cart-popup');
+  cartPopup.classList.toggle('open');
+}
+
+// === Render Cart Popup ===
+function renderCart() {
+  const cartItems = document.getElementById('cart-items');
+  const totalEl = document.getElementById('total');
+  const buyNowBtn = document.getElementById('buyNowBtn');
+
+  if (!cartItems) return;
+
+  cartItems.innerHTML = '';
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p>Your cart is empty 🛒</p>';
+    if (buyNowBtn) buyNowBtn.disabled = true;
+  } else {
+    cart.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.style.display = 'flex';
+      div.style.alignItems = 'center';
+      div.style.marginBottom = '10px';
+      div.innerHTML = `
+        <img src="${item.image}" alt="${item.name}" style="width:50px; height:50px; object-fit:cover; margin-right:10px; border-radius:5px;">
+        <div style="flex:1">
+          <span>${item.name}</span><br>
+          <small>$${item.price.toFixed(2)}</small>
+        </div>
+        <div>
+          <button onclick="decreaseQty(${item.id})">-</button>
+          ${item.qty}
+          <button onclick="increaseQty(${item.id})">+</button>
+        </div>
+      `;
+      cartItems.appendChild(div);
+    });
+    if (buyNowBtn) buyNowBtn.disabled = false;
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  if (totalEl) totalEl.textContent = 'Total: $' + total.toFixed(2);
+}
+
+// === "Buy Now" in CART POPUP (clears cart after purchase) ===
+document.addEventListener('DOMContentLoaded', () => {
+  loadCart();
+
+  const buyNowBtn = document.getElementById('buyNowBtn');
+  if (buyNowBtn) {
+    buyNowBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      clearCart();
+    });
+  }
+});
+
+const currentPage = window.location.pathname.split("/").pop();
+  document.querySelectorAll(".menu a").forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+
+</script>
+
+</body>
+</html>

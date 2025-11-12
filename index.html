@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <title>3D Printer</title>
+
+  <style>
+    
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+  <!-- Left: Logo -->
+  <ul class="nav-dark">
+    <li><img src="images/logo.png" alt="logo"></li>
+  </ul>
+
+  <!-- Center: Brand + Menu -->
+  <div class="brand-menu">
+    <ul class="brand">
+      <li><a><i>3DPro</i></a></li>
+    </ul>
+
+    <ul class="menu">
+      <li><a href="index.html"> Home </a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="About-Us.html">About Us</a></li>
+      <li><a href="Contact-Us.html">Contact Us</a></li>
+      <li><button id="modeSwitch">Dark Mode</button></li>
+    </ul>
+  </div>
+
+  <button class="switch-btn" onclick="toggleCart()"> 🛒 Cart (<span id="cart-count">0</span>)</button>
+</nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-slider-wrapper">
+      <img id="heroSlide" src="images/Ender-3-V3.png" alt="3D Printer Slide">
+      <div class="hero-text">
+        <h1>Everyday Uses of 3D Printing</h1>
+        <p>Explore how 3D printing can transform education, hobbies, and daily life with creativity and precision.</p>
+      </div>
+      <div class="progress-container" id="progressContainer"></div>
+    </div>
+    <a href="products.html" class="neon-button">Get Yours Today</a>
+  </section>
+  
+  <section class="section">
+    <h2>Why Choose Our Smart <i>3DPro</i> Printer</h2>
+    <p style="text-align:center; max-width:700px; margin: 0 auto;">Experience next-generation IoT printing — connect, control, and create from anywhere with unmatched precision and efficiency.</p>
+
+    <div class="features-1">
+      <div class="feature-card-1">
+        <h3>IoT Remote Control</h3>
+        <p>Start, pause, and monitor your prints from your smartphone or web dashboard — no matter where you are.</p>
+      </div>
+      <div class="feature-card-1">
+        <h3>Real-Time Notifications</h3>
+        <p>Stay updated on print progress and receive instant alerts for errors or completed jobs.</p>
+      </div>
+      <div class="feature-card-1">
+        <h3>High Precision</h3>
+        <p>Smart motion control and automatic calibration ensure perfect results every time.</p>
+      </div>
+      <div class="feature-card-1">
+        <h3>Fast & Efficient</h3>
+        <p>IoT optimization reduces downtime, boosting print speeds while maintaining top quality.</p>
+      </div>
+      <div class="feature-card-1">
+        <h3>Cloud Storage</h3>
+        <p>Save your designs securely online and access them from any connected device.</p>
+      </div>
+      <div class="feature-card-1">
+        <h3>Versatile Materials</h3>
+        <p>Compatible with PLA, ABS, and smart filaments with IoT-linked sensors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="creator-section">
+    <h2>Designed for Every Creator</h2>
+    <div class="creator-grid">
+      <div class="creator-card">
+        <img src="images/edu-type.jpg" alt="Education">
+        <h4>Education</h4>
+        <p>Empower students with hands-on, connected learning. Teachers can manage prints and lessons via the cloud dashboard.</p>
+      </div>
+      <div class="creator-card">
+        <img src="images/creative-hobbies.png" alt="Creative Hobbies">
+        <h4>Creative Hobbies</h4>
+        <p>Bring your ideas to life — design and print artistic or musical projects directly from your tablet or phone.</p>
+      </div>
+      <div class="creator-card">
+        <img src="images/everyday-living.jpg" alt="Everyday Living">
+        <h4>Everyday Living</h4>
+        <p>Customize tools, décor, and accessories that fit your life perfectly with IoT-assisted design syncing.</p>
+      </div>
+      <div class="creator-card">
+        <img src="images/creative-hobbies.png" alt="Organization">
+        <h4>Organization</h4>
+        <p>Print personalized holders and storage with remote monitoring for maximum productivity.</p>
+      </div>
+    </div>
+  </section>
+
+    <!-- CART POPUP -->
+<div class="cart-popup" id="cart-popup">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart-btn" onclick="toggleCart()">✖</button>
+  </div>
+  <div id="cart-items">Cart is empty</div>
+  <div class="cart-footer">
+    <p id="total">Total: $0.00</p>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button id="buyNowBtn" class="buy-btn" disabled>Buy Now</button>
+  </div>
+</div>
+
+  <div class="popup" id="thankPopup">
+    <h3>Thank You!</h3>
+    <p>Thanks for buying our product!</p>
+    <button id="closePopup">Close</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 <i>3DPro</i>. All Rights Reserved.
+  </footer>
+
+  <!-- FIXED SCRIPT -->
+  <script>
+  const btn = document.getElementById('modeSwitch');
+
+  // --- Restore mode on page load ---
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+    if (btn) btn.textContent = 'Light Mode';
+  } else {
+    if (btn) btn.textContent = 'Dark Mode';
+  }
+
+  // --- Toggle dark mode on click ---
+  if (btn) {
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    });
+  }
+
+  // HERO SLIDER
+  const heroImages = [
+    "images/Ender-3-V3-SE.png",
+    "images/Ender-3-V3-KE.png",
+    "images/Ender-3-V3-Plus.png",
+    "images/Ender-5-Max.png"
+  ];
+
+  const heroSlide = document.getElementById("heroSlide");
+  const progressContainer = document.getElementById("progressContainer");
+  const SLIDE_DURATION = 3000;
+  let index = 0;
+  let progressBars = [];
+
+  heroImages.forEach(() => {
+    const segment = document.createElement("div");
+    segment.classList.add("progress-segment");
+    const fill = document.createElement("div");
+    fill.classList.add("progress-fill");
+    segment.appendChild(fill);
+    progressContainer.appendChild(segment);
+    progressBars.push(fill);
+  });
+
+  function showSlide(i) {
+    if(i < 0) index = heroImages.length - 1;
+    else if(i >= heroImages.length) index = 0;
+    else index = i;
+
+    heroSlide.src = heroImages[index];
+
+    progressBars.forEach(bar => {
+      bar.style.transitionDuration = "0s";
+      bar.style.width = "0%";
+    });
+
+    setTimeout(() => {
+      const bar = progressBars[index];
+      bar.style.transitionDuration = `${SLIDE_DURATION}ms`;
+      bar.style.width = "100%";
+    }, 10);
+  }
+
+  function nextSlide() { showSlide(index + 1); }
+
+  function startAutoSlide() {
+    setInterval(nextSlide, SLIDE_DURATION);
+    showSlide(index);
+  }
+
+  startAutoSlide();
+
+let cart = [];
+
+// Load cart from localStorage
+function loadCart() {
+  const storedCart = localStorage.getItem('cart');
+  if (storedCart) cart = JSON.parse(storedCart);
+  updateCartCount();
+  renderCart();
+}
+
+// Save cart to localStorage
+function saveCart() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// Update navbar cart count
+function updateCartCount() {
+  const cartCount = document.getElementById('cart-count');
+  if (cartCount) {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartCount.textContent = totalQty;
+  }
+}
+
+// Add item to cart (call this on your product buttons)
+function addToCart(id, name, price, image) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ id, name, price, image, qty: 1 });
+
+  saveCart();
+  updateCartCount();
+  renderCart();
+}
+
+// Increase/Decrease Quantity
+function increaseQty(id) {
+  const item = cart.find(i => i.id === id);
+  if (item) item.qty += 1;
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+function decreaseQty(id) {
+  const item = cart.find(i => i.id === id);
+  if (item) {
+    item.qty -= 1;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  }
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+// Clear Cart
+function clearCart() {
+  cart = [];
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+// Toggle Cart Popup
+function toggleCart() {
+  const cartPopup = document.getElementById('cart-popup');
+  cartPopup.classList.toggle('open');
+}
+
+// Render Cart Popup
+function renderCart() {
+  const cartItems = document.getElementById('cart-items');
+  const totalEl = document.getElementById('total');
+  const buyNowBtn = document.getElementById('buyNowBtn');
+
+  if (!cartItems) return;
+
+  cartItems.innerHTML = '';
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p>Your cart is empty 🛒</p>';
+    buyNowBtn.disabled = true;
+  } else {
+    cart.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.style.display = 'flex';
+      div.style.alignItems = 'center';
+      div.style.marginBottom = '10px';
+      div.innerHTML = `
+        <img src="${item.image}" alt="${item.name}" style="width:50px; height:50px; object-fit:cover; margin-right:10px; border-radius:5px;">
+        <div style="flex:1">
+          <span>${item.name}</span><br>
+          <small>$${item.price.toFixed(2)}</small>
+        </div>
+        <div>
+          <button onclick="decreaseQty(${item.id})">-</button>
+          ${item.qty}
+          <button onclick="increaseQty(${item.id})">+</button>
+        </div>
+      `;
+      cartItems.appendChild(div);
+    });
+    buyNowBtn.disabled = false;
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  totalEl.textContent = 'Total: $' + total.toFixed(2);
+}
+
+// Buy Now Button
+const buyNowBtn = document.getElementById('buyNowBtn');
+const thankPopup = document.getElementById('thankPopup');
+const closePopupBtn = document.getElementById('closePopup');
+
+if (buyNowBtn) {
+  buyNowBtn.addEventListener('click', () => {
+    if (cart.length === 0) return;
+
+    if (thankPopup) thankPopup.classList.add('show');
+
+    clearCart();
+
+    setTimeout(() => {
+      if (thankPopup) thankPopup.classList.remove('show');
+    }, 5000);
+  });
+}
+
+if (closePopupBtn) {
+  closePopupBtn.addEventListener('click', () => {
+    if (thankPopup) thankPopup.classList.remove('show');
+  });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', loadCart);
+
+const currentPage = window.location.pathname.split("/").pop();
+  document.querySelectorAll(".menu a").forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+
+</script>
+
+</body>
+</html>
